@@ -63,7 +63,7 @@ Experimente estas perguntas para observar como ele escolhe suas ferramentas:
 
 # Arquitetura
 
-´´´marmeid
+```mermaid
 flowchart TD
     A[Usuário] --> B[Relão Musgo]
     B --> C[Gemma4 E4B via Ollama OpenAI API]
@@ -78,10 +78,11 @@ flowchart TD
     B --> I[SQLite Checkpointer]
     B --> J[Trace JSONL]
     J --> K[Phoenix-inspired Observability]
+```
 
-ReAct: o agente não é apenas uma sequência fixa de funções. Ele decide, age, observa o retorno e decide novamente.
+*ReAct:* o agente não é apenas uma sequência fixa de funções. Ele decide, age, observa o retorno e decide novamente.
 
-Conceitualmente
+# Conceitualmente
 
 ![alt text](image.png)
 ![alt text](image-1.png)
@@ -126,3 +127,7 @@ Agent
    - JSONL Tracing
 
    - Spans, eventos, tokens e tool calls
+
+
+   # Exemplo de uma interação com saída da observabildade do processo 
+   ![alt text](image-2.png)
