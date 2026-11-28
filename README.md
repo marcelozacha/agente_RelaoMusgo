@@ -1,0 +1,116 @@
+O Relão Musgo é um agente ReAct, usando a API do LangChain, com seleção de ferramentas conforme a pergunta.
+
+Ele vai poder:
+- 📚 Pesquisar conhecimento na Wikipedia.
+- 🔎 Pesquisar vídeos no YouTube.
+- 🖼️ Gerar imagens através de um modelo.
+- 🧠 Decidir qual ferramenta usar com base na pergunta.
+- 💬 Responder em português, contextualizando o resultado.
+- 🔄 Executar um ciclo de tool calling autonomamente.
+- 📚 Efetuar log das operações e consumo de tokens
+
+A implementação usa create_agent, que cria o loop de agente sobre o runtime do LangGraph.
+
+A geração de imagens utiliza a API de imagens da OpenAI e pode gerar custos adicionais. A busca 
+na Wikipedia e no YouTube neste exemplo não exige API key própria.
+
+
+O Gemma 4 E4B possui suporte a tool calling no Ollama, e a interface /v1 permite utilizar o cliente OpenAI compatível. Vamos usar ChatOpenAI apontando para localhost:11434, sem usar a API paga de LLM.
+
+Libs:
+uv add langchain langgraph langchain-openai langgraph-checkpoint-sqlite python-dotenv openai ddgs wikipedia
+
+Run:
+uv run python main.py
+
+
+🌿 Relão Musgo iniciado!
+Digite 'exit' para encerrar.
+
+Você: Explique visualmente como funciona uma Fourier Series.
+
+Relão Musgo:
+Uma série de Fourier é uma forma de representar sinais complexos
+como uma soma de ondas senoidais e cossenoidais...
+
+[explicação]
+
+[imagem gerada ou vídeos encontrados, se forem úteis]
+
+Testes para validar o comportamento ReAct
+Experimente estas perguntas para observar como ele escolhe suas ferramentas:
+📚 Teste 1 · Pesquisa
+
+"Explique a arquitetura Transformer e sua origem."
+
+🎥 Teste 2 · Vídeo
+
+"Quero aprender backpropagation, procure um vídeo que explique visualmente."
+
+🖼️ Teste 3 · Imagem
+
+"Gere uma ilustração didática explicando como funciona uma rede neural."
+
+🤖 Teste 4 · ReAct
+
+"Pesquise sobre RAG, encontre um vídeo explicativo e crie uma ilustração do pipeline completo."
+
+´´´marmeid
+flowchart TD
+    A[Usuário] --> B[Relão Musgo]
+    B --> C[Gemma4 E4B via Ollama OpenAI API]
+    C --> D{Tool Calling}
+    D --> E[Wikipedia]
+    D --> F[YouTube]
+    D --> G[Image Generation OpenAI]
+    E --> C
+    F --> C
+    G --> C
+    C --> H[Resposta Streaming]
+    B --> I[SQLite Checkpointer]
+    B --> J[Trace JSONL]
+    J --> K[Phoenix-inspired Observability]
+
+ReAct: o agente não é apenas uma sequência fixa de funções. Ele decide, age, observa o retorno e decide novamente.
+
+![alt text](image.png)
+![alt text](image-1.png)
+
+
+
+# Stack do Relão Musgo
+Agent
+
+- LangChain create_agent
+
+    - Loop de tool calling
+
+- Orchestration
+
+   - LangGraph
+
+   - State, nodes e execution flow
+
+- LLM
+
+   - Gemma 4 E4B
+
+   - Inferência local via Ollama
+
+- API
+
+   - OpenAI-compatible
+
+   - ChatOpenAI apontando para localhost
+
+- Memory
+
+   - SQLite Checkpointer
+
+   - Memória persistente por thread
+
+- Observability
+
+   - JSONL Tracing
+
+   - Spans, eventos, tokens e tool calls

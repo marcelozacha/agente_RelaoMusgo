@@ -1,0 +1,14 @@
+flowchart TD
+    A[Usuário] --> B[Relão Musgo]
+    B --> C[Gemma4 E4B via Ollama OpenAI API]
+    C --> D{Tool Calling}
+    D --> E[Wikipedia]
+    D --> F[YouTube]
+    D --> G[Image Generation OpenAI]
+    E --> C
+    F --> C
+    G --> C
+    C --> H[Resposta Streaming]
+    B --> I[SQLite Checkpointer]
+    B --> J[Trace JSONL]
+    J --> K[Phoenix-inspired Observability]
