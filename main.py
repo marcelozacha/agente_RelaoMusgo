@@ -501,9 +501,8 @@ def main():
 
     thread_id = "relao-musgo-main"
 
-    with SqliteSaver.from_conn_string(
-        str(MEMORY_DB)
-    ) as checkpointer:
+    # memória persistente em SQLite para manter o histórico de conversas
+    with SqliteSaver.from_conn_string(str(MEMORY_DB)) as checkpointer:
 
         agent = build_agent(checkpointer)
 
@@ -539,9 +538,7 @@ def main():
 
             if query.lower() == "/new":
 
-                thread_id = (
-                    f"relao-musgo-{uuid.uuid4()}"
-                )
+                thread_id = (f"relao-musgo-{uuid.uuid4()}" )
 
                 print(
                     "\n🆕 Nova conversa iniciada."
