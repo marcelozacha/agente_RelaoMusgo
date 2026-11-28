@@ -1,10 +1,27 @@
+# ==============================================================================
+# ARQUIVOS LOCAIS / SECRETOS (Segurança)
+# ==============================================================================
 .env
-.env.*
+.env.[a-zA-Z]*
 !.env.example
-.venv/
-__pycache__/
-*.pyc
+*.env
+auth.json
+secrets.json
 
+# ==============================================================================
+# AMBIENTES VIRTUAIS (Virtual Environments)
+# ==============================================================================
+.venv
+.venv/
+venv/
+ENV/
+env/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ==============================================================================
+# Banco de dados e arquivos de rastreamento
+# ==============================================================================
 data/*.db
 data/*.db-shm
 data/*.db-wal
@@ -13,3 +30,76 @@ traces/*.jsonl
 generated_images/
 
 .ipynb_checkpoints/
+
+
+# ==============================================================================
+# PYTHON (Arquivos gerados e compilação)
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+*.pyc
+
+
+# ==============================================================================
+# TESTES, COBERTURA E QUALIDADE (Pytest, Tox, Ruff)
+# ==============================================================================
+.htmlcov/
+.tox/
+.nosetests/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints
+
+# ==============================================================================
+# EDITORES DE CÓDIGO (VS Code, PyCharm, Cursor)
+# ==============================================================================
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# ==============================================================================
+# SISTEMA OPERACIONAL (Windows e macOS)
+# ==============================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
