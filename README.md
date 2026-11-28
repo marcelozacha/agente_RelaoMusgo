@@ -128,6 +128,11 @@ Agent
 
    - Spans, eventos, tokens e tool calls
 
+- Python
+    - uv
+    - SQLite
+    - git
+
 
    # Exemplo de uma interação com saída da observabildade do processo 
    ![alt text](image-2.png)
