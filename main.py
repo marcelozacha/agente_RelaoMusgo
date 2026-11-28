@@ -1,5 +1,16 @@
 
 # main.py
+'''
+ Este agente de IA, chamado Relão Musgo, é projetado para ajudar os usuários a compreender assuntos complexos 
+ de maneira didática e amigável. 
+ Ele utiliza o modelo de linguagem ollama com interface ChatOpenAI da LangChain, 
+ integrado com ferramentas de pesquisa e geração de conteúdo, como Wikipedia, YouTube e geração de imagens.
+
+ - tem como objetivo fornecer explicações detalhadas, pesquisas externas, vídeos e imagens para enriquecer a compreensão do usuário.
+ - tem memória persistente em SQLite para manter o histórico de conversas, permitindo que o usuário retome interações anteriores.
+ - registra eventos de observabilidade, incluindo rastreamento de interações, uso de tokens e execução de ferramentas, para monitoramento e análise de desempenho.
+
+'''
 
 import os
 import uuid
@@ -27,27 +38,16 @@ load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent
 
-DATA_DIR = BASE_DIR / "data"
+DATA_DIR = BASE_DIR / os.environ["DATA_DIR"]
 DATA_DIR.mkdir(exist_ok=True)
 
-MEMORY_DB = DATA_DIR / "relaomusgo_memory.db"
+MEMORY_DB = DATA_DIR / os.environ["MEMORY_DB_FILE"]
 
-TRACE_FILE = BASE_DIR / "traces" / "phoenix_traces.jsonl"
+TRACE_FILE = Path(os.environ["TRACE_FILE"])
 
-OLLAMA_BASE_URL = os.getenv(
-    "OLLAMA_BASE_URL",
-    "http://localhost:11434/v1",
-)
-
-OLLAMA_API_KEY = os.getenv(
-    "OLLAMA_API_KEY",
-    "ollama",
-)
-
-OLLAMA_MODEL = os.getenv(
-    "OLLAMA_MODEL",
-    "gemma4:e4b",
-)
+OLLAMA_BASE_URL = os.environ["OLLAMA_BASE_URL"]
+OLLAMA_API_KEY = os.environ["OLLAMA_API_KEY"]
+OLLAMA_MODEL = os.environ["OLLAMA_MODEL"]
 
 
 # =========================================================

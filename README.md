@@ -1,4 +1,4 @@
-O Relão Musgo é um agente ReAct, usando a API do LangChain, com seleção de ferramentas conforme a pergunta.
+O Relão Musgo é um agente ReAct, usando a API do LangChain e Langgraph, com seleção de ferramentas conforme a pergunta.
 
 Ele vai poder:
 - 📚 Pesquisar conhecimento na Wikipedia.
@@ -15,7 +15,8 @@ A geração de imagens utiliza a API de imagens da OpenAI e pode gerar custos ad
 na Wikipedia e no YouTube neste exemplo não exige API key própria.
 
 
-O Gemma 4 E4B possui suporte a tool calling no Ollama, e a interface /v1 permite utilizar o cliente OpenAI compatível. Vamos usar ChatOpenAI apontando para localhost:11434, sem usar a API paga de LLM.
+O Gemma 4 E4B possui suporte a tool calling no Ollama, e a interface /v1 permite utilizar o cliente OpenAI compatível. Vamos usar interface ChatOpenAI apontando para localhost:11434, sem usar a API paga de LLM.
+Gerador de imagens precisa de configuração para OpenAI e não local.
 
 Libs:
 uv add langchain langgraph langchain-openai langgraph-checkpoint-sqlite python-dotenv openai ddgs wikipedia
@@ -37,8 +38,10 @@ como uma soma de ondas senoidais e cossenoidais...
 
 [imagem gerada ou vídeos encontrados, se forem úteis]
 
-Testes para validar o comportamento ReAct
+# Testes para validar o comportamento ReAct
+
 Experimente estas perguntas para observar como ele escolhe suas ferramentas:
+
 📚 Teste 1 · Pesquisa
 
 "Explique a arquitetura Transformer e sua origem."
@@ -54,6 +57,9 @@ Experimente estas perguntas para observar como ele escolhe suas ferramentas:
 🤖 Teste 4 · ReAct
 
 "Pesquise sobre RAG, encontre um vídeo explicativo e crie uma ilustração do pipeline completo."
+
+
+# Arquitetura
 
 ´´´marmeid
 flowchart TD
@@ -72,6 +78,8 @@ flowchart TD
     J --> K[Phoenix-inspired Observability]
 
 ReAct: o agente não é apenas uma sequência fixa de funções. Ele decide, age, observa o retorno e decide novamente.
+
+Conceitualmente
 
 ![alt text](image.png)
 ![alt text](image-1.png)
@@ -102,6 +110,8 @@ Agent
    - OpenAI-compatible
 
    - ChatOpenAI apontando para localhost
+
+   - OpenaAI para geração de imagens
 
 - Memory
 
